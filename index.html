@@ -168,13 +168,19 @@
       background: var(--secondary-hover);
     }
 
-    .final-view {
+    .btn-full {
+      width: 100%;
+    }
+
+    .final-view,
+    .ticket-view {
       display: none;
       text-align: left;
       animation: fadeIn 0.55s ease;
     }
 
-    .final-header {
+    .final-header,
+    .ticket-header {
       text-align: center;
       margin-bottom: 20px;
     }
@@ -183,9 +189,16 @@
       background: #f7fbff;
       border: 2px dashed #cde0f2;
       border-radius: 18px;
-      padding: 12px;
+      padding: 14px 12px 12px;
       margin-bottom: 22px;
       text-align: center;
+    }
+
+    .artwork-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #4f86ba;
+      margin-bottom: 10px;
     }
 
     .artwork-frame img {
@@ -224,21 +237,31 @@
       color: #4f86ba;
     }
 
-    .coupon {
-      border: 1.5px solid #d4e6f7;
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 14px 18px;
+    .simple-ticket {
+      background: #f7fbff;
+      border: 1.5px dashed #bfd7ee;
+      border-radius: 18px;
+      padding: 22px 20px;
       text-align: center;
-      font-size: 0.9rem;
-      color: var(--muted);
+      margin-bottom: 20px;
     }
 
-    .coupon strong {
-      display: block;
+    .simple-ticket-title {
+      font-size: 1.05rem;
+      font-weight: 700;
       color: var(--text);
-      font-size: 0.98rem;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .simple-ticket-body {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .simple-ticket-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
     }
 
     .progress-dots {
@@ -259,13 +282,6 @@
     .dot.active {
       background: var(--accent);
       transform: scale(1.2);
-    }
-
-    .artwork-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #4f86ba;
-      margin-bottom: 10px;
     }
   </style>
 </head>
@@ -303,7 +319,7 @@
         <img src="rysunek2.jpg" alt="Nasz wspólny portret (tak to my)" />
         <div class="artwork-caption">
           Jak wrócisz musimy porobić sobie wspólne zdjęcia, nie musiałbym wtedy chwalić się moimi zdolnościami artystycznymi.
-          (Zdjęcie z fotoradaru się nie liczy, zresztą dalej na nie czekam)
+          (Zdjęcie z fotoradaru się nie liczy)
         </div>
       </div>
 
@@ -328,10 +344,26 @@
         <div class="signature">- Maciek</div>
       </div>
 
-      <div class="coupon">
-        <strong>🎟️ Bilet do wykorzystania po powrocie</strong>
-        Ważny na wspólne jedzenie / film / wieczorną przejażdżkę / cokolwiek zapragniesz bez terminu ważności. Do okazania przy spotkaniu. 
+      <button class="btn-primary btn-full" id="open-ticket-btn">To jeszcze nie koniec!</button>
+    </section>
+
+    <section id="ticket-view" class="ticket-view">
+      <div class="ticket-header">
+        <div class="badge">Jak już wrócisz</div>
+        <h1>Mały bilet na wspólny czas</h1>
       </div>
+
+      <div class="simple-ticket">
+        <div class="simple-ticket-title">🎟️ Bilet do wykorzystania po powrocie</div>
+        <p class="simple-ticket-body">
+          Ważny na wspólne jedzenie, film, przejażdżkę lub cokolwiek zapragniesz.
+        </p>
+        <p class="simple-ticket-sub">
+          Bez terminu ważności - wystarczy dać znać, kiedy będziesz mieć ochotę.
+        </p>
+      </div>
+
+      <button class="btn-secondary btn-full" id="back-to-letter-btn">← Wróć do życzeń</button>
     </section>
   </main>
 
@@ -380,12 +412,15 @@
 
     const quizView = document.getElementById("quiz-view");
     const finalView = document.getElementById("final-view");
+    const ticketView = document.getElementById("ticket-view");
     const stepBadge = document.getElementById("step-badge");
     const questionTitle = document.getElementById("question-title");
     const questionSubtitle = document.getElementById("question-subtitle");
     const hintBox = document.getElementById("hint-box");
     const yesBtn = document.getElementById("yes-btn");
     const noBtn = document.getElementById("no-btn");
+    const openTicketBtn = document.getElementById("open-ticket-btn");
+    const backToLetterBtn = document.getElementById("back-to-letter-btn");
     const dots = [
       document.getElementById("dot-0"),
       document.getElementById("dot-1"),
@@ -431,6 +466,18 @@
       hintBox.textContent = reactions[noClickCount % reactions.length];
       noClickCount++;
       updateButtonScales();
+    });
+
+    openTicketBtn.addEventListener("click", () => {
+      finalView.style.display = "none";
+      ticketView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    backToLetterBtn.addEventListener("click", () => {
+      ticketView.style.display = "none";
+      finalView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     const heartsLayer = document.getElementById("hearts-layer");
